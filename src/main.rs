@@ -1,3 +1,5 @@
+
+
 use clock::AnalogClock;
 use raylib::prelude::*;
 
@@ -29,3 +31,7 @@ fn main() {
         clock.draw(&mut d);
     }
 }
+
+
+
+

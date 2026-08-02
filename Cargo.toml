@@ -4,5 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-chrono = "0.4.41"
-raylib = "5.5.1"
+chrono = "0.4.45"
+chrono-tz = "0.10.4"
+raylib = "6.0.0"
