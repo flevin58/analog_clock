@@ -1,5 +1,5 @@
-use chrono::{Timelike, Utc};
-use chrono_tz::Europe::Rome;
+use chrono::{Local, Timelike, Utc};
+use chrono_tz::{Tz, UTC};
 use raylib::math::{Rectangle, Vector2};
 use raylib::prelude::*;
 
@@ -32,17 +32,17 @@ impl AnalogClock {
     }
 
     pub fn update(&mut self) {
-        let rome_time = Utc::now().with_timezone(&Rome);
-        self.hour = rome_time.hour() as i32;
-        self.minute = rome_time.minute() as i32;
-        self.second = rome_time.second() as i32;
+        let time = chrono::Local::now();
+        self.hour = time.hour() as i32;
+        self.minute = time.minute() as i32;
+        self.second = time.second() as i32;
     }
 
     fn draw_face(&self, d: &mut RaylibDrawHandle<'_>) {
         d.draw_circle_v(self.position, self.size, Color::DARKGRAY);
         d.draw_circle_v(self.position, self.size - 30.0, Color::LIGHTGRAY);
         d.draw_circle_v(self.position, self.size - 40.0, Color::RAYWHITE);
-    }       
+    }
 
     fn draw_hour_marks(&self, d: &mut RaylibDrawHandle<'_>) {
         let rect = Rectangle {
